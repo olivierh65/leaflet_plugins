@@ -32,8 +32,8 @@
         if (drupalSettings.leaflet_plugins.feature_control.control == 2) {
         // addOverlay Appearance plugin set layer to unmodiable if a second argument is passed
         // Layer label should be in option name
-        if (!lFeature.options.name) {
-            lFeature.options.name = feature.popup.trim();
+        if (!lFeature.options.name && feature.popup) {
+            lFeature.options.name = feature.popup.value.trim();
         } else {
             lFeature.options.name = "track";
         }
@@ -41,9 +41,8 @@
             self.track_control.addOverlay(lFeature);
         }
         } else {
-        if (self.track_control) {
-            self.track_control.addOverlay(lFeature,
-                feature.popup.value.trim());
+        if  (self.track_control && feature.popup) {
+            self.track_control.addOverlay(lFeature,feature.popup.value.trim());
         }
         }
     });
